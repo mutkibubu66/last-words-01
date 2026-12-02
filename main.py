@@ -46,6 +46,14 @@ def main() -> None:
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
+    # Read the file back and confirm it holds exactly the line we
+    # validated: a partial write must never pass as a good entry.
+    with open(output_path, encoding="utf-8") as f:
+        written = f.read()
+    if written != LINE + "\n":
+        print("error: /output/entry.txt does not hold the validated line",
+              file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
